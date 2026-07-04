@@ -1,0 +1,108 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+import { stack } from "../data/stack";
+---
+
+<BaseLayout>
+  <main>
+    <section class="hero section">
+      <div class="hero__content">
+        <p class="eyebrow">public developer hub</p>
+        <h1>skulhex</h1>
+        <p class="hero__subtitle">software & game developer</p>
+        <p class="hero__copy">
+          Building small, focused projects across games, backend systems, developer tools, and Linux-based self-hosted infrastructure.
+        </p>
+      </div>
+      <aside class="terminal-panel" aria-label="Terminal profile summary">
+        <div class="terminal-panel__bar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <pre><code><span class="terminal-prompt">$</span> profile --scope
+games backend tools systems
+
+<span class="terminal-prompt">$</span> stack --core
+python fastapi php java linux docker
+
+<span class="terminal-prompt">$</span> route --public
+skulhex.ru / github-pages</code></pre>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">about</p>
+          <h2 id="about-title">Developer profile</h2>
+        </div>
+        <p>
+          I work on practical software projects with a bias toward learning by shipping: game prototypes, backend services, command-line tools, and self-hosted systems.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">projects</p>
+          <h2 id="projects-title">Selected work</h2>
+        </div>
+        <p>Small public projects, experiments, and infrastructure notes worth tracking.</p>
+      </div>
+
+      <div class="project-grid">
+        {
+          projects.map((project) => (
+            <article class="project-card">
+              <div class="project-card__top">
+                <h3>{project.title}</h3>
+                {project.status && <span class={`status status--${project.status}`}>{project.status}</span>}
+              </div>
+              <p>{project.description}</p>
+              <div class="tag-list">
+                {project.tags.map((tag) => <span>{tag}</span>)}
+              </div>
+              {
+                project.href ? (
+                  <a class="project-link" href={project.href} target="_blank" rel="noreferrer">View repository</a>
+                ) : (
+                  <span class="project-link project-link--muted">Details coming later</span>
+                )
+              }
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="stack-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">stack</p>
+          <h2 id="stack-title">Tools and technologies</h2>
+        </div>
+        <p>Languages, frameworks, engines, and operations tools I use across game and backend work.</p>
+      </div>
+      <div class="stack-list">
+        {stack.map((item) => <span>{item}</span>)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="links-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">links</p>
+          <h2 id="links-title">Where to find me</h2>
+        </div>
+        <p>Public profile links now, with the self-hosted hub and contact routes coming later.</p>
+      </div>
+      <div class="links-list">
+        <a href="https://github.com/skulhex" target="_blank" rel="noreferrer">GitHub</a>
+        <span>Contact links - TODO</span>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
